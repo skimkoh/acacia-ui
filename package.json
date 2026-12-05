@@ -63,6 +63,7 @@
 		"conventional-changelog-conventionalcommits": "^8.0.0",
 		"core-js": "^3.33.0",
 		"dayjs": "^1.11.23",
+		"identification-validator": "^3.0.6",
 		"react-docgen-typescript": "^2.2.2",
 		"react-docgen-typescript-plugin": "^1.0.8",
 		"react-helmet": "^6.1.0",

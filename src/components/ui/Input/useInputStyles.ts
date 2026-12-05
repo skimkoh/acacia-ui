@@ -8,6 +8,11 @@ export const useInputStyles = () => {
                 font-size: ${typographyUtil.fontSize.caption}px;
                 font-weight: 700;
             }
+
+            &.ant-input::placeholder,
+            & .ant-input::placeholder {
+                text-transform: none;
+            }
         `,
 	}))();
 };
@@ -20,5 +25,16 @@ export const useTextAreaStyles = () => {
                 font-weight: 700;
             }
         `,
+		uppercase: css`
+			& textarea,
+			&.${prefixCls}-input {
+				text-transform: uppercase;
+			}
+
+			& textarea::placeholder,
+			&.${prefixCls}-input::placeholder {
+				text-transform: none;
+			}
+		`,
 	}))();
 };

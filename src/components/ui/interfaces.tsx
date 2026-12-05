@@ -18,8 +18,8 @@ import type {
 	DatePickerProps,
 	MenuProps,
 	TimePickerProps,
-	ThemeConfig,
 	TimeRangePickerProps,
+	ThemeConfig,
 	TagProps,
 	ConfigProviderProps,
 	SpaceProps,
@@ -288,14 +288,38 @@ export interface AcaciaPaginationProps extends PaginationProps {
  * @see https://ant.design/components/input
  *
  */
-export interface AcaciaInputProps extends InputProps {}
+export interface AcaciaInputProps extends InputProps {
+	/**
+	 * @default false
+	 * @description if true, all input will be displayed as uppercase
+	 */
+	showTextAsUppercase?: boolean;
+}
+
+/**
+ * Props for Acacia custom component ID Input
+ */
+
+export interface AcaciaInputIDProps extends AcaciaInputProps {
+	/**
+	 * Whether to validate the NRIC/FIN value on blur.
+	 * @default true
+	 */
+	validateId?: boolean;
+	/**
+	 * Validation message shown to user if the ID is invalid
+	 */
+	validationMessage?: string;
+}
 
 /**
  * Props for Acacia Input Text Area component
  * @see https://ant.design/components/input#inputtextarea
  *
  */
-export interface AcaciaInputTextAreaProps extends TextAreaProps {}
+export interface AcaciaInputTextAreaProps extends TextAreaProps {
+	showTextAsUppercase?: boolean;
+}
 
 /**
  * Props for Acacia Tabs component

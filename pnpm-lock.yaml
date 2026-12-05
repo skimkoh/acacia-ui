@@ -96,6 +96,9 @@ importers:
       dayjs:
         specifier: ^1.11.23
         version: 1.11.23
+      identification-validator:
+        specifier: ^3.0.6
+        version: 3.0.6
       react-docgen-typescript:
         specifier: ^2.2.2
         version: 2.4.0(typescript@5.9.3)
@@ -2532,6 +2535,9 @@ packages:
   human-signals@8.0.1:
     resolution: {integrity: sha512-eKCa6bwnJhvxj14kZk5NCPc6Hb6BdsU9DZcOnmQKSnO1VKrfV0zCvtttPZUsBvjmNDn8rpcJfpwSYnHBjc95MQ==}
     engines: {node: '>=18.18.0'}
+
+  identification-validator@3.0.6:
+    resolution: {integrity: sha512-3yUyUobA/pGFKCCZanhR415s2Aj+Oao/uo2iMUKcBnKpD2SyBfeLwXTEexWk3e5e0FsHIn0RqPBQCh8XqNXDHg==}
 
   import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
@@ -6549,6 +6555,8 @@ snapshots:
   human-signals@5.0.0: {}
 
   human-signals@8.0.1: {}
+
+  identification-validator@3.0.6: {}
 
   import-fresh@3.3.1:
     dependencies:

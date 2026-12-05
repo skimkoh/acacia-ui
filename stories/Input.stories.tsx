@@ -2,8 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 // biome-ignore lint/correctness/noUnusedImports: <explanation>
 import React from "react";
 import Input from "../src/components/ui/Input/Input";
-import { Space } from "antd";
+import Switch from "../src/components/ui/Switch/Switch";
 import Typography from "../src/components/ui/Typography/Typography";
+import Space from "../src/components/ui/Space/Space";
 const meta = {
 	component: Input,
 	parameters: {
@@ -37,6 +38,28 @@ export const AllVariants = () => (
 		<Input.Search placeholder="Filled" variant="filled" enterButton />
 	</Space>
 );
+
+export const DisplayedInputWithUppercase = () => {
+	const [isUppercase, setIsUppercase] = React.useState(true);
+	return (
+		<Space orientation="vertical" style={{ width: "100%" }}>
+			<Input
+				placeholder="Write text here..."
+				showTextAsUppercase={isUppercase}
+			/>
+			<Input.TextArea
+				placeholder="Write text here..."
+				showTextAsUppercase={isUppercase}
+			/>
+			<Switch
+				checkedChildren="Uppercase"
+				unCheckedChildren="No uppercase all"
+				defaultChecked
+				onChange={(checked) => setIsUppercase(checked)}
+			/>
+		</Space>
+	);
+};
 
 AllVariants.parameters = {
 	docs: {
@@ -76,3 +99,7 @@ InputTextArea.parameters = {
 		},
 	},
 };
+
+export const InputWithID = () => (
+	<Input.ID placeholder="Enter ID here.." />
+);

@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Select from "../Select/Select";
 import Space from "../Space/Space";
 import type { AcaciaInputIDProps } from "../interfaces";
-import Input from "./Input";
+import BaseInput from "./BaseInput";
 
 type IDType = "nric" | "fin";
 
@@ -13,10 +13,14 @@ const idOptions = [
 	{ label: "FIN", value: "fin" },
 ];
 
+function normalizeID<T>(value: T) {
+	return typeof value === "string" ? value.toUpperCase().trim() : value;
+}
+
 function isValidID(value: unknown, type: IDType) {
 	if (value == null) return true;
 	if (typeof value !== "string") return false;
-	const normalized = value.trim().toUpperCase();
+	const normalized = normalizeID(value);
 	return (
 		!normalized ||
 		(type === "nric"
@@ -34,6 +38,9 @@ type IDControlProps = AcaciaInputIDProps & {
 const IDControl = ({
 	idType,
 	name,
+	defaultValue,
+	value,
+	onChange,
 	onBlur,
 	onTypeChange,
 	onValidateID,
@@ -43,6 +50,12 @@ const IDControl = ({
 	...props
 }: IDControlProps) => {
 	const [hasError, setHasError] = useState(false);
+	const [standaloneValue, setStandaloneValue] = useState(() =>
+		normalizeID(defaultValue ?? ""),
+	);
+	const inputValue = onValidateID
+		? value
+		: normalizeID(value === undefined ? standaloneValue : value);
 	const showError = validateId && hasError;
 	const controls = (
 		<Space.Compact>
@@ -56,14 +69,22 @@ const IDControl = ({
 					onValidateID?.();
 				}}
 			/>
-			<Input
+			<BaseInput
 				{...props}
 				name={typeof name === "string" ? name : undefined}
+				defaultValue={onValidateID ? defaultValue : undefined}
+				value={inputValue}
 				showTextAsUppercase
 				status={showError ? "error" : status}
 				onChange={(event) => {
 					setHasError(false);
-					props.onChange?.(event);
+					if (!onValidateID) {
+						const normalized = normalizeID(event.target.value);
+						if (event.target.value !== normalized)
+							event.target.value = normalized;
+						if (value === undefined) setStandaloneValue(normalized);
+					}
+					onChange?.(event);
 				}}
 				onBlur={(event) => {
 					if (onValidateID) {
@@ -123,6 +144,7 @@ const ID = ({
 	return (
 		<Form.Item
 			name={name}
+			normalize={normalizeID}
 			validateTrigger="onValidateID"
 			rules={
 				validateId

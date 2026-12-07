@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "antd";
-import { type ComponentProps, useState } from "react";
-import { expect, waitFor, within } from "storybook/test";
+import { type ChangeEvent, type ComponentProps, useState } from "react";
+import { expect, fn, waitFor, within } from "storybook/test";
 import Form from "../src/components/ui/Form/Form";
 import Input from "../src/components/ui/Input/Input";
 
@@ -43,6 +43,9 @@ function IDForm({ children, initialValues }: ComponentProps<typeof Form>) {
 }
 
 export const Standalone: Story = {
+	args: {
+		onChange: fn((event: ChangeEvent<HTMLInputElement>) => event.target.value),
+	},
 	parameters: {
 		docs: {
 			description: {
@@ -50,7 +53,7 @@ export const Standalone: Story = {
 			},
 		},
 	},
-	play: async ({ canvas, userEvent }) => {
+	play: async ({ args, canvas, userEvent }) => {
 		const input = canvas.getByRole("textbox");
 		await userEvent.type(input, invalidNRIC);
 		await userEvent.tab();
@@ -59,12 +62,13 @@ export const Standalone: Story = {
 		).toBeInTheDocument();
 
 		await userEvent.clear(input);
-		await userEvent.paste(validNRIC.toLowerCase());
+		await userEvent.paste(` ${validNRIC.toLowerCase()} `);
 		await userEvent.tab();
 		await waitFor(() =>
 			expect(canvas.queryByText("Enter a valid NRIC.")).not.toBeInTheDocument(),
 		);
-		await expect(input).toHaveValue(validNRIC.toLowerCase());
+		await expect(input).toHaveValue(validNRIC);
+		await expect(args.onChange).toHaveLastReturnedWith(validNRIC);
 	},
 };
 
@@ -95,11 +99,12 @@ export const FormValidation: Story = {
 
 		await userEvent.clear(input);
 		await waitFor(() => expect(input).toHaveValue(""));
-		await userEvent.paste(validNRIC);
+		await userEvent.paste(` ${validNRIC.toLowerCase()} `);
 		await userEvent.click(submit);
-		await expect(
-			await canvas.findByTestId("submitted-values"),
-		).toHaveTextContent(validNRIC);
+		let payload = await canvas.findByTestId("submitted-values");
+		await expect(JSON.parse(payload.textContent ?? "")).toEqual({
+			ID: validNRIC,
+		});
 
 		await userEvent.click(canvas.getByText("NRIC", { exact: true }));
 		const finOption = await within(canvasElement.ownerDocument.body).findByText(
@@ -119,15 +124,16 @@ export const FormValidation: Story = {
 
 		await userEvent.clear(input);
 		await waitFor(() => expect(input).toHaveValue(""));
-		await userEvent.paste(validFIN);
+		await userEvent.paste(` ${validFIN.toLowerCase()} `);
 		await userEvent.click(submit);
-		await expect(
-			await canvas.findByTestId("submitted-values"),
-		).toHaveTextContent(validFIN);
+		payload = await canvas.findByTestId("submitted-values");
+		await expect(JSON.parse(payload.textContent ?? "")).toEqual({
+			ID: validFIN,
+		});
 
 		await userEvent.clear(input);
 		await userEvent.click(submit);
-		const payload = await canvas.findByTestId("submitted-values");
+		payload = await canvas.findByTestId("submitted-values");
 		await expect(JSON.parse(payload.textContent ?? "")).toEqual({
 			ID: "",
 		});

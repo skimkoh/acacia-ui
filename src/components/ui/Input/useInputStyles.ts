@@ -9,8 +9,8 @@ export const useInputStyles = () => {
                 font-weight: 700;
             }
 
-            &.ant-input::placeholder,
-            & .ant-input::placeholder {
+            &.${prefixCls}-input::placeholder,
+            & .${prefixCls}-input::placeholder {
                 text-transform: none;
             }
         `,

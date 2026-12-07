@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import React from "react";
+import { expect } from "storybook/test";
+import ConfigProvider from "../src/components/ui/ConfigProvider/ConfigProvider";
 import Input from "../src/components/ui/Input/Input";
 import Space from "../src/components/ui/Space/Space";
 import Switch from "../src/components/ui/Switch/Switch";
@@ -58,6 +60,31 @@ export const DisplayedInputWithUppercase = () => {
 			/>
 		</Space>
 	);
+};
+
+export const UppercaseWithCustomPrefix: Story = {
+	render: () => (
+		<ConfigProvider prefixCls="custom">
+			<Space orientation="vertical">
+				<Input placeholder="Plain input" showTextAsUppercase />
+				<Input
+					placeholder="Input with an affix"
+					prefix="#"
+					showTextAsUppercase
+				/>
+			</Space>
+		</ConfigProvider>
+	),
+	play: async ({ canvas }) => {
+		for (const placeholder of ["Plain input", "Input with an affix"]) {
+			const input = canvas.getByPlaceholderText(placeholder);
+			await expect(input).toHaveClass("custom-input");
+			await expect(getComputedStyle(input).textTransform).toBe("uppercase");
+			await expect(getComputedStyle(input, "::placeholder").textTransform).toBe(
+				"none",
+			);
+		}
+	},
 };
 
 AllVariants.parameters = {

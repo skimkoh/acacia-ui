@@ -150,7 +150,7 @@ const ID = ({
 				validateId
 					? [
 							{
-								validator: async (_rule, value: unknown) => {
+								validator: (_rule, value: unknown) => {
 									const type = currentType.current;
 									if (!isValidID(value, type)) {
 										throw new Error(

@@ -11,17 +11,31 @@ import { useInputStyles } from "./useInputStyles";
  * @description Through mouse or keyboard input content, it is the most basic form field wrapper.
  */
 
-const Input = ({ children, className, ...props }: AcaciaInputProps) => {
-	const { styles, cx } = useInputStyles();
+const Input = ({
+	children,
+	className,
+	showTextAsUppercase,
+	styles,
+	...props
+}: AcaciaInputProps) => {
+	const { styles: inputStyles, cx } = useInputStyles();
 	return (
 		<AntdInput
 			{...props}
-			className={cx(styles.input, className)}
-			styles={{
-				input: {
-					textTransform: props.showTextAsUppercase ? "uppercase" : "none",
-				},
-			}}
+			className={cx(inputStyles.input, className)}
+			styles={
+				// if showTextAsUppercase is true, we want to apply text-transform: uppercase to the input field. Otherwise, we use the provided styles.
+				showTextAsUppercase
+					? (info) => {
+							const semanticStyles =
+								typeof styles === "function" ? styles(info) : styles;
+							return {
+								...semanticStyles,
+								input: { ...semanticStyles?.input, textTransform: "uppercase" },
+							};
+						}
+					: styles
+			}
 		>
 			{children}
 		</AntdInput>

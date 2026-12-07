@@ -300,9 +300,11 @@ export interface AcaciaInputProps extends InputProps {
  * Props for Acacia custom component ID Input
  */
 
-export interface AcaciaInputIDProps extends AcaciaInputProps {
+export interface AcaciaInputIDProps extends Omit<AcaciaInputProps, "name"> {
+	/** Field path in the enclosing Ant Design Form. */
+	name?: FormItemProps["name"];
 	/**
-	 * Whether to validate the NRIC/FIN value on blur.
+	 * Whether to validate the NRIC/FIN value on blur and during form validation.
 	 * @default true
 	 */
 	validateId?: boolean;

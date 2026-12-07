@@ -1,6 +1,6 @@
 import { Form } from "antd";
 import { Validator } from "identification-validator";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Select from "../Select/Select";
 import Space from "../Space/Space";
 import type { AcaciaInputIDProps } from "../interfaces";
@@ -8,72 +8,141 @@ import Input from "./Input";
 
 type IDType = "nric" | "fin";
 
-/**
- * @description Through mouse or keyboard input content, it is the most basic form field wrapper. This input is for handling IDs (specifically for NRIC / FIN)
- */
+const idOptions = [
+	{ label: "NRIC", value: "nric" },
+	{ label: "FIN", value: "fin" },
+];
 
-const ID = ({
+function isValidID(value: unknown, type: IDType) {
+	if (value == null) return true;
+	if (typeof value !== "string") return false;
+	const normalized = value.trim().toUpperCase();
+	return (
+		!normalized ||
+		(type === "nric"
+			? Validator.isValidNRIC(normalized)
+			: Validator.isValidFIN(normalized))
+	);
+}
+
+type IDControlProps = AcaciaInputIDProps & {
+	idType: IDType;
+	onTypeChange: (type: IDType) => void;
+	onValidateID?: () => void;
+};
+
+const IDControl = ({
+	idType,
+	name,
 	onBlur,
+	onTypeChange,
+	onValidateID,
 	status,
 	validateId = true,
+	validationMessage,
 	...props
-}: AcaciaInputIDProps) => {
-	const [idType, setIdType] = useState<IDType>("nric");
-	const [isValid, setIsValid] = useState<boolean | null>(null);
+}: IDControlProps) => {
+	const [hasError, setHasError] = useState(false);
+	const showError = validateId && hasError;
+	const controls = (
+		<Space.Compact>
+			<Select
+				value={idType}
+				options={idOptions}
+				style={{ width: 120 }}
+				onChange={(type: IDType) => {
+					onTypeChange(type);
+					setHasError(false);
+					onValidateID?.();
+				}}
+			/>
+			<Input
+				{...props}
+				name={typeof name === "string" ? name : undefined}
+				showTextAsUppercase
+				status={showError ? "error" : status}
+				onChange={(event) => {
+					setHasError(false);
+					props.onChange?.(event);
+				}}
+				onBlur={(event) => {
+					if (onValidateID) {
+						onValidateID();
+					} else if (validateId) {
+						setHasError(!isValidID(event.target.value, idType));
+					}
+					onBlur?.(event);
+				}}
+			/>
+		</Space.Compact>
+	);
 
-	const IDOptions = [
-		{
-			label: "NRIC",
-			value: "nric",
-		},
-		{
-			label: "FIN",
-			value: "fin",
-		},
-	];
-
-	return (
+	return onValidateID ? (
+		controls
+	) : (
 		<Form.Item
-			validateStatus={validateId && isValid === false ? "error" : undefined}
+			validateStatus={showError ? "error" : undefined}
 			help={
-				validateId && isValid === false
-					? props.validationMessage || `Enter a valid ${idType.toUpperCase()}.`
+				showError
+					? validationMessage || `Enter a valid ${idType.toUpperCase()}.`
 					: undefined
 			}
 		>
-			<Space.Compact>
-				<Select
-					value={idType}
-					options={IDOptions}
-					style={{ width: 120 }}
-					onChange={(value: IDType) => {
-						setIdType(value);
-						setIsValid(null);
-					}}
-				/>
-				<Input
-					{...props}
-					showTextAsUppercase
-					status={isValid === false ? "error" : status}
-					onChange={(event) => {
-						setIsValid(null);
-						props.onChange?.(event);
-					}}
-					onBlur={(event) => {
-						const value = event.target.value.trim().toUpperCase();
-						if (validateId && value) {
-							setIsValid(
-								idType === "nric"
-									? Validator.isValidNRIC(value)
-									: Validator.isValidFIN(value),
-							);
-						} else {
-							setIsValid(null);
-						}
-						onBlur?.(event);
-					}}
-				/>
-			</Space.Compact>
+			{controls}
+		</Form.Item>
+	);
+};
+
+/** a NRIC/FIN input that registers with the enclosing form when given a name. */
+const ID = ({
+	name,
+	validateId = true,
+	validationMessage,
+	...props
+}: AcaciaInputIDProps) => {
+	const form = Form.useFormInstance();
+	const [idType, setIdType] = useState<IDType>("nric");
+	// a type change can trigger form validation before React updates the display.
+	const currentType = useRef(idType);
+	const control = (
+		<IDControl
+			{...props}
+			name={name}
+			validateId={validateId}
+			validationMessage={validationMessage}
+			idType={idType}
+			onTypeChange={(type) => {
+				currentType.current = type;
+				setIdType(type);
+			}}
+		/>
+	);
+
+	if (!form || name === undefined) return control;
+
+	return (
+		<Form.Item
+			name={name}
+			validateTrigger="onValidateID"
+			rules={
+				validateId
+					? [
+							{
+								validator: async (_rule, value: unknown) => {
+									const type = currentType.current;
+									if (!isValidID(value, type)) {
+										throw new Error(
+											validationMessage ||
+												`Enter a valid ${type.toUpperCase()}.`,
+										);
+									}
+								},
+							},
+						]
+					: undefined
+			}
+		>
+			{control}
 		</Form.Item>
 	);
 };

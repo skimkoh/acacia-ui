@@ -152,12 +152,13 @@ const ID = ({
 							{
 								validator: (_rule, value: unknown) => {
 									const type = currentType.current;
-									if (!isValidID(value, type)) {
-										throw new Error(
+									if (isValidID(value, type)) return Promise.resolve();
+									return Promise.reject(
+										new Error(
 											validationMessage ||
 												`Enter a valid ${type.toUpperCase()}.`,
-										);
-									}
+										),
+									);
 								},
 							},
 						]

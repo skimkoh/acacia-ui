@@ -1,0 +1,59 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting Started/Installation" />
+
+# Installation
+
+Acacia UI is a React component library built on Ant Design.
+
+## Requirements
+
+-  > React 19
+- Node.js and a package manager such as npm, pnpm, or Yarn
+
+## Install
+
+Install Acaciia UI:
+
+```bash
+npm install acacia-ui 
+```
+
+With pnpm:
+
+```bash
+pnpm add acacia-ui 
+```
+
+## Use Acacia UI
+
+Wrap your application in `ConfigProvider` and import components from `acacia-ui`:
+
+Import individual components by name:
+
+```tsx
+import { Affix } from "acacia-ui";
+```
+
+For example, render the imported component:
+
+```tsx
+import { Button, ConfigProvider } from "acacia-ui";
+
+export default function App() {
+	return (
+		<ConfigProvider>
+			<Button type="primary">Get started</Button>
+		</ConfigProvider>
+	);
+}
+```
+
+`ConfigProvider` applies Acacia UI's theme and font setup. If your application
+uses a nonce-based Content Security Policy, pass the nonce to the provider:
+
+```tsx
+<ConfigProvider csp={{ nonce: cspNonce }}>
+	<App />
+</ConfigProvider>
+```

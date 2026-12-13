@@ -41,7 +41,13 @@ export const Success: Story = {
 	args: {
 		type: "success",
 		title: "Changes saved",
-		children: "Your preferences have been updated.",
+		children: (
+			<>
+				<p>Some contents...</p>
+				<p>Some contents...</p>
+				<p>Some contents...</p>
+			</>
+		),
 	},
 };
 

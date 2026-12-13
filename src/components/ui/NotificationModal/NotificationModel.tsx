@@ -7,8 +7,7 @@ import {
 	faCircleInfo,
 	faTriangleExclamation,
 } from "@fortawesome/free-solid-svg-icons";
-import Typography from "../Typography/Typography";
-import { ConfigProvider, Modal, theme } from "antd";
+import { ConfigProvider, Modal, theme, Typography } from "antd";
 import { useTheme } from "antd-style";
 import { useGetDefaultTheme } from "../ConfigProvider/defaultTheme";
 
@@ -52,7 +51,7 @@ export default function NotificationModal({
 			<div>
 				<Space>
 					{showIcon && renderNotificationIcon(type)}
-					<Typography.Overline>{title}</Typography.Overline>
+					<Typography>{title}</Typography>
 				</Space>
 			</div>
 		);
@@ -61,21 +60,21 @@ export default function NotificationModal({
 	return (
 		<ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>
 			<Modal
-				styles={{
-					container: {
-						backgroundColor: token.overlayDarkMode.overlayColor,
-						backdropFilter: token.overlayDarkMode.overlayBlur,
-						borderRadius: 3,
-					},
-					header: {
-						background: "none",
-					},
-				}}
+				// styles={{
+				// 	container: {
+				// 		backgroundColor: token.overlayDarkMode.overlayColor,
+				// 		backdropFilter: token.overlayDarkMode.overlayBlur,
+				// 		borderRadius: 3,
+				// 	},
+				// 	header: {
+				// 		background: "none",
+				// 	},
+				// }}
 				closable={showCloseIcon}
 				title={renderTitle()}
 				{...props}
 			>
-				{children}
+				<p>{children}</p>
 			</Modal>
 		</ConfigProvider>
 	);

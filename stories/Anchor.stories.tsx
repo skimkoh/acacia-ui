@@ -9,7 +9,7 @@ const meta = {
 		docs: {
 			description: {
 				component:
-					"This Anchor wraps [Ant Design Anchor](https://ant.design/components/anchor/) and supports all the same props.",
+					'This Anchor wraps [Ant Design Anchor](https://ant.design/components/anchor/) and supports all the same props.\n\nImport it from `acacia-ui`:\n\n```tsx\nimport { Anchor } from "acacia-ui";\n```\n\n---',
 			},
 		},
 	},

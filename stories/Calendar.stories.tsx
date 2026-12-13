@@ -1,11 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import Calendar from "../src/components/ui/Calendar/Calendar";
+import { theme } from "antd";
+import dayjs from "dayjs";
 // biome-ignore lint/correctness/noUnusedImports: <explanation>
 import React from "react";
-import { theme } from "antd";
+import Calendar from "../src/components/ui/Calendar/Calendar";
 
 const meta = {
 	component: Calendar,
+	args: {
+		defaultValue: dayjs("2025-01-15"),
+	},
 	parameters: {
 		docs: {
 			description: {

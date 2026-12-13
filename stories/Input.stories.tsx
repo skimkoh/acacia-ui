@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-// biome-ignore lint/correctness/noUnusedImports: <explanation>
 import React from "react";
+import { expect } from "storybook/test";
+import ConfigProvider from "../src/components/ui/ConfigProvider/ConfigProvider";
 import Input from "../src/components/ui/Input/Input";
-import { Space } from "antd";
+import Space from "../src/components/ui/Space/Space";
+import Switch from "../src/components/ui/Switch/Switch";
 import Typography from "../src/components/ui/Typography/Typography";
 const meta = {
 	component: Input,
@@ -37,6 +39,53 @@ export const AllVariants = () => (
 		<Input.Search placeholder="Filled" variant="filled" enterButton />
 	</Space>
 );
+
+export const DisplayedInputWithUppercase = () => {
+	const [isUppercase, setIsUppercase] = React.useState(true);
+	return (
+		<Space orientation="vertical" style={{ width: "100%" }}>
+			<Input
+				placeholder="Write text here..."
+				showTextAsUppercase={isUppercase}
+			/>
+			<Input.TextArea
+				placeholder="Write text here..."
+				showTextAsUppercase={isUppercase}
+			/>
+			<Switch
+				checkedChildren="Uppercase"
+				unCheckedChildren="No uppercase all"
+				defaultChecked
+				onChange={(checked) => setIsUppercase(checked)}
+			/>
+		</Space>
+	);
+};
+
+export const UppercaseWithCustomPrefix: Story = {
+	render: () => (
+		<ConfigProvider prefixCls="custom">
+			<Space orientation="vertical">
+				<Input placeholder="Plain input" showTextAsUppercase />
+				<Input
+					placeholder="Input with an affix"
+					prefix="#"
+					showTextAsUppercase
+				/>
+			</Space>
+		</ConfigProvider>
+	),
+	play: async ({ canvas }) => {
+		for (const placeholder of ["Plain input", "Input with an affix"]) {
+			const input = canvas.getByPlaceholderText(placeholder);
+			await expect(input).toHaveClass("custom-input");
+			await expect(getComputedStyle(input).textTransform).toBe("uppercase");
+			await expect(getComputedStyle(input, "::placeholder").textTransform).toBe(
+				"none",
+			);
+		}
+	},
+};
 
 AllVariants.parameters = {
 	docs: {

@@ -21,7 +21,8 @@
 		"build": "vite build",
 		"storybook": "storybook dev -p 6006",
 		"build-storybook": "storybook build",
-		"serve-storybook": "serve storybook-static"
+		"serve-storybook": "serve storybook-static",
+		"test-storybook": "vitest --project storybook"
 	},
 	"peerDependencies": {
 		"@ant-design/colors": "^7.0.2",
@@ -52,10 +53,11 @@
 		"@semantic-release/changelog": "^6.0.3",
 		"@semantic-release/git": "^10.0.1",
 		"@semantic-release/npm": "^13.1.2",
-		"@storybook/addon-docs": "^10.6.2",
-		"@storybook/addon-mcp": "^10.6.2",
-		"@storybook/addon-onboarding": "^10.6.2",
-		"@storybook/react-vite": "^10.6.2",
+		"@storybook/addon-docs": "^10.6.10",
+		"@storybook/addon-mcp": "^10.6.10",
+		"@storybook/addon-onboarding": "^10.6.10",
+		"@storybook/addon-vitest": "^10.6.10",
+		"@storybook/react-vite": "^10.6.10",
 		"@types/chroma-js": "^3.1.2",
 		"@vitejs/plugin-react": "^5.1.4",
 		"chroma-js": "^3.2.0",
@@ -63,24 +65,23 @@
 		"conventional-changelog-conventionalcommits": "^8.0.0",
 		"core-js": "^3.33.0",
 		"dayjs": "^1.11.23",
+		"identification-validator": "^3.0.6",
 		"react-docgen-typescript": "^2.2.2",
 		"react-docgen-typescript-plugin": "^1.0.8",
 		"react-helmet": "^6.1.0",
 		"remark-gfm": "^4.0.1",
 		"semantic-release": "^25.0.2",
-		"storybook": "^10.6.2",
+		"storybook": "^10.6.10",
 		"ts-pattern": "^5.7.1",
 		"typescript": "^5.9.3",
 		"vite": "^7.3.8",
-		"vite-plugin-dts": "^4.5.4"
+		"vite-plugin-dts": "^4.5.4",
+		"vitest": "^5.1.2",
+		"@vitest/browser-playwright": "^5.1.2",
+		"@vitest/coverage-v8": "^5.1.2",
+		"playwright": "^1.65.2"
 	},
-	"browserslist": [
-		">0.25%",
-		"not ie 11",
-		"not op_mini all"
-	],
-	"files": [
-		"/dist"
-	],
+	"browserslist": [">0.25%", "not ie 11", "not op_mini all"],
+	"files": ["/dist"],
 	"packageManager": "pnpm@10.30.3"
 }

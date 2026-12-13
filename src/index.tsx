@@ -102,6 +102,7 @@ export type {
 	AcaciaTimePickerProps,
 	AcaciaTimeRangePickerProps,
 	AcaciaInputProps,
+	AcaciaInputIDProps,
 	AcaciaSwitchProps,
 	AcaciaInputTextAreaProps,
 	AcaciaPaginationProps,

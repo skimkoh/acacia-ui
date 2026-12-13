@@ -8,6 +8,7 @@ It wraps around Ant Design, with further capabilities and complex components, us
 
 - Fully TypeScript
 - Storybook for interactive component documentation
+- Storybook tests run in CI on pull requests targeting `dev`
 - Chromatic integration for visual regression testing
 - SAST scanning and security analysis via Aikido Security and SonarQube
 
@@ -23,6 +24,7 @@ nonce to `ConfigProvider` so the bundled Fontsource styles can be applied:
 	<App />
 </ConfigProvider>
 ```
+
 
 ## Roadmap
 

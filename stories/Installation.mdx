@@ -8,52 +8,40 @@ Acacia UI is a React component library built on Ant Design.
 
 ## Requirements
 
--  > React 19
+- React 19 or higher
 - Node.js and a package manager such as npm, pnpm, or Yarn
 
-## Install
+## Installation in Next.js
 
-Install Acaciia UI:
+If you are familiar with using Ant Design in Next.js, installing Acacia UI in Next.js follows similar steps
 
-```bash
-npm install acacia-ui 
-```
+### Using App Router
 
-With pnpm:
+1. First, we need to extract and inject the base antd's first-screen styles into HTML to avoid page flicker.
 
-```bash
-pnpm add acacia-ui 
-```
-
-## Use Acacia UI
-
-Wrap your application in `ConfigProvider` and import components from `acacia-ui`:
-
-Import individual components by name:
+Install `@ant-design/nextjs-registry`
 
 ```tsx
-import { Affix } from "acacia-ui";
+npm install @ant-design/nextjs-registry --save
 ```
 
-For example, render the imported component:
+2. Use it in `app/layout.tsx`
 
 ```tsx
-import { Button, ConfigProvider } from "acacia-ui";
+import React from 'react';
+import { AntdRegistry } from '@ant-design/nextjs-registry';
 
-export default function App() {
-	return (
-		<ConfigProvider>
-			<Button type="primary">Get started</Button>
-		</ConfigProvider>
-	);
-}
+const RootLayout = ({ children }: React.PropsWithChildren) => (
+  <html lang="en">
+    <body>
+      <AntdRegistry>{children}</AntdRegistry>
+    </body>
+  </html>
+);
+
+export default RootLayout;
 ```
 
-`ConfigProvider` applies Acacia UI's theme and font setup. If your application
-uses a nonce-based Content Security Policy, pass the nonce to the provider:
+3. Acacia UI have a unqiue ConfigProvider that needs to be wrapped
 
-```tsx
-<ConfigProvider csp={{ nonce: cspNonce }}>
-	<App />
-</ConfigProvider>
-```
+### Using Pages Router

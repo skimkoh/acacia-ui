@@ -642,18 +642,10 @@ export interface AcaciaMastheadProps extends ComponentPropsWithRef<"div"> {
 
 // CUSTOM - NotificationModal
 
-export type AcaciaNotificationType =
-	| "success"
-	| "error"
-	| "info"
-	| "log";
+export type AcaciaNotificationType = "success" | "error" | "info" | "log";
 
 export interface AcaciaNotificationModalProps extends ModalProps {
-	open: boolean;
 	type: AcaciaNotificationType;
-	children?: React.ReactNode;
-	title?: string | React.ReactNode;
-	description?: string | React.ReactNode;
 	showIcon?: boolean;
 	showCloseIcon?: boolean;
 	footerFlexProps?: FlexProps;

@@ -60,21 +60,21 @@ export default function NotificationModal({
 	return (
 		<ConfigProvider theme={{ algorithm: theme.darkAlgorithm }}>
 			<Modal
-				// styles={{
-				// 	container: {
-				// 		backgroundColor: token.overlayDarkMode.overlayColor,
-				// 		backdropFilter: token.overlayDarkMode.overlayBlur,
-				// 		borderRadius: 3,
-				// 	},
-				// 	header: {
-				// 		background: "none",
-				// 	},
-				// }}
-				closable={showCloseIcon}
+				styles={{
+					container: {
+						backgroundColor: token.overlayDarkMode.overlayColor,
+						backdropFilter: `blur(${token.overlayDarkMode.overlayBlur})`,
+						borderRadius: 3,
+					},
+					header: {
+						background: "none",
+					},
+				}}
 				title={renderTitle()}
+				closable={showCloseIcon}
 				{...props}
 			>
-				<p>{children}</p>
+				{children}
 			</Modal>
 		</ConfigProvider>
 	);

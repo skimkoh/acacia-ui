@@ -9,7 +9,7 @@ const meta = {
 		docs: {
 			description: {
 				component:
-					"This Affix wraps [Ant Design Affix](https://ant.design/components/affix/) and supports all the same props.",
+					'This Affix wraps [Ant Design Affix](https://ant.design/components/affix/) and supports all the same props.\n\nImport it from `acacia-ui`:\n\n```tsx\nimport { Affix } from "acacia-ui";\n```\n\n---',
 			},
 		},
 	},

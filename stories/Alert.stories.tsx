@@ -10,7 +10,7 @@ const meta = {
 		docs: {
 			description: {
 				component:
-					"This alert wraps [Ant Design Alert](https://ant.design/components/alert/) and supports all the same props.",
+					'This Alert wraps [Ant Design Alert](https://ant.design/components/alert/) and supports all the same props.\n\nImport it from `acacia-ui`:\n\n```tsx\nimport { Alert } from "acacia-ui";\n```\n\n---',
 			},
 		},
 	},

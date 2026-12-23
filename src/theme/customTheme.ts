@@ -14,12 +14,13 @@ export interface NewToken {
 
 interface DarkModeTokens {
 	overlayColor: string;
+	overlayBlur: string;
 	// allowing for dark mode for all overlay components (modal, popovers, etc)
 	popover: boolean;
 	popconfirm: boolean;
 	modal: boolean;
 	tooltip: boolean;
-	statusModal: boolean;
+	notificationModal: boolean;
 }
 
 // By extending the type definition of the `CustomToken` interface for `antd-style`, you can add corresponding token type definitions to the `useTheme` hooks
@@ -37,12 +38,12 @@ export const CustomTheme: NewToken = {
 	logo: "TEST LOGO",
 	appThemeMode: "light",
 	overlayDarkMode: {
-		overlayColor: "#161616c4",
-		popover: false,
+		overlayColor: "#282828e3",
+		overlayBlur: "3px",
 		popconfirm: false,
 		modal: false,
 		tooltip: false,
-		statusModal: false,
+		notificationModal: false,
 	},
 	verticalLayout: {
 		headerBackgroundProps: {

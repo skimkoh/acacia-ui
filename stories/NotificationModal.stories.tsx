@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useArgs } from "storybook/preview-api";
 import Button from "../src/components/ui/Button/Button";
-import NotificationModal from "../src/components/ui/NotificationModal/NotificationModel";
+import NotificationModal from "../src/components/ui/NotificationModal/NotificationModal";
 
 const meta = {
 	title: "Components/NotificationModal",

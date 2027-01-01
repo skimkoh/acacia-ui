@@ -108,4 +108,5 @@ const Modal = ({
 		</ConfigProvider>
 	);
 };
+
 export default Modal;

@@ -18,8 +18,6 @@ interface DarkModeTokens {
 	// allowing for dark mode for all overlay components (modal, popovers, etc)
 	popover: boolean;
 	popconfirm: boolean;
-	modal: boolean;
-	tooltip: boolean;
 	notificationModal: boolean;
 }
 
@@ -38,12 +36,11 @@ export const CustomTheme: NewToken = {
 	logo: "TEST LOGO",
 	appThemeMode: "light",
 	overlayDarkMode: {
-		overlayColor: "#282828e3",
+		overlayColor: "#242323d9",
 		overlayBlur: "3px",
-		popconfirm: false,
-		modal: false,
-		tooltip: false,
-		notificationModal: false,
+		popover: true,
+		popconfirm: true,
+		notificationModal: true,
 	},
 	verticalLayout: {
 		headerBackgroundProps: {

@@ -25,7 +25,6 @@ export function useGetDefaultTheme(
 				borderRadiusLG: borderRadius.primary,
 				borderRadiusSM: borderRadius.primary,
 				borderRadiusXS: borderRadius.primary,
-				colorSuccess: "#146b1e",
 			},
 			components: {
 				Button: {

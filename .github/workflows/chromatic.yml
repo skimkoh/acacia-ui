@@ -38,4 +38,5 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           exitOnceUploaded: ${{ github.event_name == 'pull_request' }}
           autoAcceptChanges: ${{ github.ref == 'refs/heads/main' }}
-          onlyChanged: true
+          onlyChanged: ${{ github.event_name == 'pull_request' }}
+          forceRebuild: ${{ github.ref == 'refs/heads/main' }}

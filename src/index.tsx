@@ -28,6 +28,7 @@ export {
 	default as Notification,
 	notification,
 } from "./components/ui/Notification/Notification";
+export { default as NotificationModal } from "./components/ui/NotificationModal/NotificationModal";
 export { default as Message, message } from "./components/ui/Message/Message";
 export { default as FloatButton } from "./components/ui/FloatButton/FloatButton";
 export { default as Divider } from "./components/ui/Divider/Divider";
@@ -130,6 +131,7 @@ export type {
 	AcaciaTimelineProps,
 	MessageProps,
 	AcaciaMastheadProps,
+	AcaciaNotificationModalProps,
 	NotificationProps,
 } from "./components/ui/interfaces";
 

@@ -33,6 +33,7 @@ Features that will be worked on:
 - [x] Moving from webpack to Rollup or vite for bundling
 - Integration of all Ant Design's components into Acacia UI
 - AI-native components meant for AI development
+- Add Storybook MCP and inbuild SKILLS.MD for agent use
 - Responsive layout templates with color token support for theming
 - Documentation website to document the components (and probably moving to a monorepo)
 

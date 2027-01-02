@@ -28,26 +28,27 @@ const darkOverlayTheme = {
 	},
 };
 
+const popupTokens = {
+	colorBgElevated: darkTokens.colorBgElevated,
+	colorText: darkTokens.colorText,
+	colorTextHeading: darkTokens.colorTextHeading,
+};
+
+const inheritedTheme: ThemeConfig = {};
 const overlayThemes = {
 	notificationModal: darkOverlayTheme,
-	popconfirm: darkOverlayTheme,
-	popover: {
-		components: {
-			Popover: {
-				colorBgElevated: darkTokens.colorBgElevated,
-				colorText: darkTokens.colorText,
-				colorTextHeading: darkTokens.colorTextHeading,
-			},
-		},
-	},
+	popconfirm: { components: { Popover: popupTokens, Popconfirm: popupTokens } },
+	popover: { components: { Popover: popupTokens } },
 } satisfies Record<OverlayName, ThemeConfig>;
 
 export function PopoverContentTheme({ children }: { children: ReactNode }) {
 	const { overlayDarkMode } = useTheme();
-	return (overlayDarkMode?.popover ?? CustomTheme.overlayDarkMode.popover) ? (
-		<AntdConfigProvider theme={darkOverlayTheme}>{children}</AntdConfigProvider>
-	) : (
-		<>{children}</>
+	const enabled =
+		overlayDarkMode?.popover ?? CustomTheme.overlayDarkMode.popover;
+	return (
+		<AntdConfigProvider theme={enabled ? darkOverlayTheme : inheritedTheme}>
+			{children}
+		</AntdConfigProvider>
 	);
 }
 
@@ -104,15 +105,13 @@ export function OverlayThemeProvider({
 	const component = overlay === "notificationModal" ? "modal" : overlay;
 	const enabled =
 		overlayDarkMode?.[overlay] ?? CustomTheme.overlayDarkMode[overlay];
-	return enabled ? (
+	return (
 		<AntdConfigProvider
-			theme={overlayThemes[overlay]}
-			{...{ [component]: { classNames } }}
+			theme={enabled ? overlayThemes[overlay] : inheritedTheme}
+			{...(enabled && { [component]: { classNames } })}
 		>
 			{children}
 		</AntdConfigProvider>
-	) : (
-		<>{children}</>
 	);
 }
 

@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import {} from "storybook/test";
+import ConfigProvider from "../src/components/ui/ConfigProvider/ConfigProvider";
 import { Space } from "antd";
 import { useState } from "react";
 import Button from "../src/components/ui/Button/Button";
@@ -203,5 +205,25 @@ export const AsyncConfirm: Story = {
 					"Return a promise from `onConfirm` to wait for an asynchronous action before closing the confirmation.",
 			},
 		},
+	},
+};
+
+export const OverlayTheme: Story = {
+	render: function Render() {
+		const [dark, setDark] = useState(false);
+		return (
+			<ConfigProvider customToken={{ overlayDarkMode: { popconfirm: dark } }}>
+				<button onClick={() => setDark(!dark)} type="button">
+					Toggle dark overlay
+				</button>
+				<Popconfirm
+					open
+					title="Confirm changes?"
+					description={<input aria-label="Draft" />}
+				>
+					<Button>Edit</Button>
+				</Popconfirm>
+			</ConfigProvider>
+		);
 	},
 };

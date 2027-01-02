@@ -1,3 +1,10 @@
+## [1.9.1](https://github.com/skimkoh/acacia-ui/compare/1.9.0...1.9.1) (2027-01-02)
+
+### Workflow Changes
+
+* force a rebuild for main ([15e7730](https://github.com/skimkoh/acacia-ui/commit/15e7730415542f7f8d2726054c84660410b08d8c))
+* remove dependabot ([954560a](https://github.com/skimkoh/acacia-ui/commit/954560a57d992fd4ba20ae5a5c645a3e2e232479))
+
 ## [1.9.0](https://github.com/skimkoh/acacia-ui/compare/1.8.0...1.9.0) (2027-01-02)
 
 ### Features

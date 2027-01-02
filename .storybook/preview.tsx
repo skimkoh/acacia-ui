@@ -74,7 +74,6 @@ const preview: Preview = {
 					appThemeMode: "light",
 					overlayDarkMode: {
 						popconfirm: true,
-						modal: true,
 					},
 				}}
 			>

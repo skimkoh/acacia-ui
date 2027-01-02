@@ -1,0 +1,47 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Getting Started/Installation" />
+
+# Installation
+
+Acacia UI is a React component library built on Ant Design.
+
+## Requirements
+
+- React 19 or higher
+- Node.js and a package manager such as npm, pnpm, or Yarn
+
+## Installation in Next.js
+
+If you are familiar with using Ant Design in Next.js, installing Acacia UI in Next.js follows similar steps
+
+### Using App Router
+
+1. First, we need to extract and inject the base antd's first-screen styles into HTML to avoid page flicker.
+
+Install `@ant-design/nextjs-registry`
+
+```tsx
+npm install @ant-design/nextjs-registry --save
+```
+
+2. Use it in `app/layout.tsx`
+
+```tsx
+import React from 'react';
+import { AntdRegistry } from '@ant-design/nextjs-registry';
+
+const RootLayout = ({ children }: React.PropsWithChildren) => (
+  <html lang="en">
+    <body>
+      <AntdRegistry>{children}</AntdRegistry>
+    </body>
+  </html>
+);
+
+export default RootLayout;
+```
+
+3. Acacia UI have a unqiue ConfigProvider that needs to be wrapped
+
+### Using Pages Router

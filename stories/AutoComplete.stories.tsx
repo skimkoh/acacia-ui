@@ -20,7 +20,7 @@ const meta = {
 		docs: {
 			description: {
 				component:
-					"AutoComplete wraps [Ant Design AutoComplete](https://ant.design/components/auto-complete/) and supports all the same props. Use it to provide suggestions while allowing users to enter free-form text.",
+					'This AutoComplete wraps [Ant Design AutoComplete](https://ant.design/components/auto-complete/) and supports all the same props.\n\nImport it from `acacia-ui`:\n\n```tsx\nimport { AutoComplete } from "acacia-ui";\n```\n\n---',
 			},
 		},
 	},

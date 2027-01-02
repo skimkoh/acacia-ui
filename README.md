@@ -8,6 +8,7 @@ It wraps around Ant Design, with further capabilities and complex components, us
 
 - Fully TypeScript
 - Storybook for interactive component documentation
+- Storybook tests run in CI on pull requests targeting `dev`
 - Chromatic integration for visual regression testing
 - SAST scanning and security analysis via Aikido Security and SonarQube
 
@@ -24,6 +25,7 @@ nonce to `ConfigProvider` so the bundled Fontsource styles can be applied:
 </ConfigProvider>
 ```
 
+
 ## Roadmap
 
 Features that will be worked on:
@@ -31,6 +33,7 @@ Features that will be worked on:
 - [x] Moving from webpack to Rollup or vite for bundling
 - Integration of all Ant Design's components into Acacia UI
 - AI-native components meant for AI development
+- Add Storybook MCP and inbuild SKILLS.MD for agent use
 - Responsive layout templates with color token support for theming
 - Documentation website to document the components (and probably moving to a monorepo)
 

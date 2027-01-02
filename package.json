@@ -37,7 +37,7 @@
 		"react-dom": "^19.2.3"
 	},
 	"dependencies": {
-		"antd": "^6.6.0",
+		"antd": "^6.7.5",
 		"antd-style": "^3.5.2"
 	},
 	"devDependencies": {

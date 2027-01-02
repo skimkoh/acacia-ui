@@ -1,3 +1,29 @@
+## [1.9.0](https://github.com/skimkoh/acacia-ui/compare/1.8.0...1.9.0) (2027-01-02)
+
+### Features
+
+* added notification modal ([a10cc98](https://github.com/skimkoh/acacia-ui/commit/a10cc9861cf779c16e0313d527b975cb1f11ff54))
+* **input:** added uppercase props for text to always be in uppercase, added Input ID type and edited some stories ([3eb5e1f](https://github.com/skimkoh/acacia-ui/commit/3eb5e1fdd2b1c1fe2ae221d8ea8c88197809b8cb))
+
+### Bug Fixes
+
+* added dark mode overlay for notificationmodal, popover and popconfirm ([923e073](https://github.com/skimkoh/acacia-ui/commit/923e073e8fec4b4e5f4445f7de65449d28226b7f))
+* code smells ([d8cd34a](https://github.com/skimkoh/acacia-ui/commit/d8cd34a87bb4e729e4dd2393de9c9f6d70faa1a5))
+* fix Input ID validation and remove unused storybook assets ([8121a10](https://github.com/skimkoh/acacia-ui/commit/8121a10333507770dfae20382f84da2674fd600c))
+* input ID bugs, added stories and added storybook test CI ([94a35e5](https://github.com/skimkoh/acacia-ui/commit/94a35e5187112470664474c65c4ca80a739cd4eb))
+* notification modal minor props changes ([d9691db](https://github.com/skimkoh/acacia-ui/commit/d9691db3dde904d408abd115175e2f7c432af153))
+* popconfirm button styles remains when overlay is dark mode ([83a62b5](https://github.com/skimkoh/acacia-ui/commit/83a62b5d171fda3bde904587aa7292c22343a762))
+* removed change of color success as it changed alert structure ([53a55b1](https://github.com/skimkoh/acacia-ui/commit/53a55b1befa9f6ed06ce5511acdef6612ef1a6a3))
+* sonarqube bugs ([8e5d840](https://github.com/skimkoh/acacia-ui/commit/8e5d8400439c173fb52ece3d53bcb7dd755d5fff))
+
+### Documentation
+
+* added installation guide + tidying up stories ([0a5b842](https://github.com/skimkoh/acacia-ui/commit/0a5b842980185257c68d9d84bd12c7039ed62a5b))
+
+### Workflow Changes
+
+* run chromatic on main for mcp ([7c52775](https://github.com/skimkoh/acacia-ui/commit/7c52775fc3bd935f30ee8fc49f1046097e3d1403))
+
 ## [1.8.0](https://github.com/skimkoh/acacia-ui/compare/1.7.1...1.8.0) (2026-11-27)
 
 ### Features
